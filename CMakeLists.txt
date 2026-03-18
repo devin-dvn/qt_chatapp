@@ -4,11 +4,13 @@ project(qt_chat VERSION 0.0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Sql)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
 qt_add_executable(appqt_chat
+    UserModel.cpp UserModel.h    # 추가
+    DatabaseManager.h           # 추가
     main.cpp
 )
 
@@ -21,6 +23,11 @@ qt_add_qml_module(appqt_chat
         assets/icons/icon_letter.png
         assets/icons/icon_note.png
         assets/icons/icon_settings.png
+        SOURCES UserModel.h
+        SOURCES UserModel.cpp
+        SOURCES DatabaseManager.h
+        RESOURCES
+        RESOURCES assets/README.txt
 )
 
 target_compile_definitions(appqt_chat PRIVATE
@@ -39,7 +46,7 @@ set_target_properties(appqt_chat PROPERTIES
 )
 
 target_link_libraries(appqt_chat
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Sql
 )
 
 install(TARGETS appqt_chat

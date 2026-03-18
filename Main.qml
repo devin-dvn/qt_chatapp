@@ -57,14 +57,14 @@ ApplicationWindow {
                         }
 
                         // 이미지 대신 임시 도형 (현재 이미지 참고용)
-                        Rectangle {
-                            anchors.fill: parent
-                            color: "transparent"
-                            border.color: "white"
-                            border.width: 1.5
-                            radius: 4
-                            opacity: 0.7
-                        }
+                        // Rectangle {
+                        //     anchors.fill: parent
+                        //     color: "transparent"
+                        //     border.color: "white"
+                        //     border.width: 1.5
+                        //     radius: 4
+                        //     opacity: 0.7
+                        // }
 
                         // 빨간색 'N' 배지 (알림)
                         Rectangle {
@@ -160,19 +160,25 @@ ApplicationWindow {
                 id: organizationView
                 anchors.fill: parent
                 clip: true
-                model: 10 // 임시
+                model: userModel // C++에서 넘겨준 모델 사용
 
                 delegate: ItemDelegate {
                     width: organizationView.width
-                    height: 45
+                    height: 60
 
                     contentItem: RowLayout {
-                        spacing: 10
-                        Text { text: "  📂 인사팀"; font.pixelSize: 14; color: textBlack }
-                    }
-
-                    onClicked: {
-                        console.log("팀 클릭: 하위 사용자 리스트 로드 필요");
+                        spacing: 15
+                        Text {
+                            text: "👤"
+                            font.pixelSize: 20
+                            Layout.leftMargin: 10
+                        }
+                        ColumnLayout {
+                            spacing: 2
+                            // 모델의 roleNames에서 정의한 이름을 그대로 사용
+                            Text { text: userName + " [" + userRole + "]"; font.bold: true; color: textBlack }
+                            Text { text: "에스원 / 인사팀"; font.pixelSize: 12; color: textGray }
+                        }
                     }
                 }
             }
